@@ -107,7 +107,7 @@
    "category": "pdm",
    "title": "Autodesk Fusion 360",
    "description": "Autodesk Fusion 360 brings 3D design, simulation, CAM and collaboration together in one cloud-connected tool. You learn sketching, parametric modelling, assemblies, rendering and drawings, then move on to basic simulation and toolpaths for 3D printing or CNC machining. The course is hands-on, with small projects that show the full journey from idea to manufactured part. It is an excellent starting point for students, makers, start-ups and engineers who want one flexible tool for the whole workflow.",
-   "logo": "/logos/fusion360.svg"
+   "logo": "/logos/fusion360.png"
   },
   {
    "id": "pdm-autodesk-infraworks",
@@ -233,7 +233,7 @@
    "category": "aec",
    "title": "Autodesk AutoCAD",
    "description": "Autodesk AutoCAD is the most widely used drafting tool in architecture, engineering and construction. You learn the drawing and editing commands, layers, blocks, dimensioning, text, hatching and layouts, and how to plot drawings to scale. Practical exercises show how to create floor plans, elevations and simple technical drawings neatly and quickly. It is the ideal starting point for students, draftsmen and professionals who want a reliable 2D foundation for any design career.",
-   "logo": "/logos/autocad.svg"
+   "logo": "/logos/autocad.png"
   },
   {
    "id": "aec-autolisp-programming",
