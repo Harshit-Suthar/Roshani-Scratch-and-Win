@@ -67,12 +67,12 @@ main{flex:1}
   text-decoration:none;
 }
 .brand-logo{
-  height:56px;
+  height:60px;
   width:auto;
   display:block;
   object-fit:contain;
 }
-@media(max-width:560px){.brand-logo{height:46px}}
+@media(max-width:560px){.brand-logo{height:48px}}
 .logo.sm{
   width:42px;
   height:42px;
@@ -294,26 +294,25 @@ main{flex:1}
   gap:8px;
 }
 .icon{
-  min-width:42px;
-  max-width:144px;
-  height:40px;
-  padding:5px 9px;
-  border-radius:10px;
+  min-width:56px;
+  max-width:176px;
+  height:56px;
+  padding:5px 10px;
+  border-radius:12px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   background:#ffffff;
   border:1px solid var(--line-strong);
   color:#0f2942;
-  font-size:18px;
+  font-size:22px;
 }
-.icon svg{width:19px;height:19px}
+.icon svg{width:24px;height:24px}
 .icon img{
   display:block;
-  max-height:28px;
-  max-width:126px;
+  height:100%;
   width:auto;
-  height:auto;
+  max-width:154px;
   object-fit:contain;
 }
 .ctag{
@@ -403,27 +402,26 @@ main{flex:1}
   margin-bottom:18px;
 }
 .icon-lg{
-  min-width:60px;
-  max-width:190px;
-  height:60px;
-  padding:9px 13px;
+  min-width:74px;
+  max-width:220px;
+  height:74px;
+  padding:8px 14px;
   flex:none;
-  border-radius:14px;
+  border-radius:16px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   background:#ffffff;
   color:#0f2942;
   border:1.5px solid rgba(242,169,59,.6);
-  font-size:28px;
+  font-size:32px;
 }
-.icon-lg svg{width:28px;height:28px}
+.icon-lg svg{width:32px;height:32px}
 .icon-lg img{
   display:block;
-  max-height:40px;
-  max-width:164px;
+  height:100%;
   width:auto;
-  height:auto;
+  max-width:190px;
   object-fit:contain;
 }
 .kicker{
@@ -545,13 +543,13 @@ main{flex:1}
 }
 .readonly svg{width:18px;height:18px;flex:none}
 .readonly img{
-  height:24px;
-  max-width:104px;
+  height:30px;
+  max-width:128px;
   width:auto;
   object-fit:contain;
   background:#ffffff;
-  padding:3px 6px;
-  border-radius:6px;
+  padding:3px 7px;
+  border-radius:7px;
   flex:none;
 }
 .phone{display:flex}

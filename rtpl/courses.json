@@ -149,7 +149,7 @@
    "category": "pdm",
    "title": "Programming in C, C++, Java, Python",
    "description": "This programming course builds strong fundamentals in four of the most useful languages: C, C++, Java and Python. You learn logic building, variables, loops, functions, arrays and object-oriented thinking, and see how each language fits different jobs. Regular coding exercises and small projects help you move from reading code to writing it with confidence. It is a solid starting point for students and beginners who want a career in software, automation or engineering applications.",
-   "logo": "/logos/python.svg"
+   "logo": "/logos/programming.png"
   },
   {
    "id": "pdm-digital-marketing",
@@ -198,14 +198,14 @@
    "category": "pdm",
    "title": "Autodesk Mudbox",
    "description": "Autodesk Mudbox is a digital sculpting and painting tool for creating detailed 3D models. You learn to sculpt with brushes, add fine surface detail, paint textures directly on the model and prepare it for use in other 3D software. The course builds an artistic feel for form while teaching a clean, practical workflow. It is a good fit for designers, animators and visualization artists who want to create organic shapes, characters and realistic surface detail.",
-   "logo": "/logos/autodesk2021.svg"
+   "logo": "/logos/mudbox.png"
   },
   {
    "id": "pdm-autodesk-showcase",
    "category": "pdm",
    "title": "Autodesk Showcase",
    "description": "Autodesk Showcase turns CAD data into polished, realistic images and interactive presentations. You learn to import models, assign materials, set lighting and environments, create camera views and animations and present designs live to clients. The course shows how good visuals help in selling a product before it exists. It suits product designers, mechanical engineers and marketing teams who want professional-looking visualization without a complex rendering workflow.",
-   "logo": "/logos/autodesk2021.svg"
+   "logo": "/logos/showcase.png"
   },
   {
    "id": "pdm-microsoft-project",
