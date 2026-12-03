@@ -23,7 +23,7 @@
    "category": "pdm",
    "title": "AutoCAD Mechanical",
    "description": "AutoCAD Mechanical extends standard AutoCAD with tools built for machine design and manufacturing drawings. You learn to create accurate 2D part and assembly drawings, use the standard parts and fasteners library, and add dimensions, tolerances, surface finish and weld symbols the way shop floors expect. The course also covers bills of materials, balloons, layer management and drawing templates, so your drawings are consistent, easy to edit and ready for production. It suits mechanical students, draftsmen and design engineers.",
-   "logo": "/logos/autocad.svg"
+   "logo": "/logos/autocad-mechanical.png"
   },
   {
    "id": "pdm-catia",
@@ -93,7 +93,7 @@
    "category": "pdm",
    "title": "AutoCAD Electrical",
    "description": "AutoCAD Electrical adds specialized tools to AutoCAD for designing electrical control systems quickly and accurately. You learn to draw schematics with ready-made symbols, number wires automatically, manage components and generate reports such as bills of materials and wire lists. The course also covers panel layouts and project-wide updates, so a change in one place flows everywhere. It is a practical skill for electrical students, technicians and designers working on control panels and machinery.",
-   "logo": "/logos/autocad.svg"
+   "logo": "/logos/autocad-electrical.png"
   },
   {
    "id": "pdm-autodesk-nastran",
