@@ -261,7 +261,7 @@
    "category": "aec",
    "title": "AutoCAD P & ID, Plant 3D",
    "description": "AutoCAD P&ID and Plant 3D are used to design process plants, piping and industrial facilities. You learn to draw intelligent piping and instrumentation diagrams, then build a connected 3D plant model with equipment, pipes, supports and structures. The course covers generating isometrics, material reports and orthographic drawings straight from the model. It is valuable for piping designers, process and mechanical engineers working in oil, gas, chemical and power industries.",
-   "logo": "/logos/autocad.svg"
+   "logo": "/logos/plant-3d.png"
   },
   {
    "id": "aec-microstation-staad-pro",
@@ -359,7 +359,7 @@
    "category": "aec",
    "title": "Enscape Impact",
    "description": "Enscape Impact is an analysis tool that helps designers study how a building performs in terms of energy, daylight and environmental impact. You learn to prepare a model, set up analysis conditions and read the results to compare design options. The course shows how to turn the findings into clear design improvements and talking points for clients. It suits architects and sustainability-minded designers who want measurable evidence to support their design decisions.",
-   "logo": "/logos/enscape.svg"
+   "logo": "/logos/enscape-impact.png"
   },
   {
    "id": "aec-autodesk-infraworks",
@@ -380,7 +380,7 @@
    "category": "aec",
    "title": "Autodesk Navisworks Manage",
    "description": "Navisworks Manage combines models from different disciplines so teams can review, coordinate and plan a project before building it. You learn to merge files from several design tools, run clash detection, create viewpoints and markups, and link models to a schedule for 4D simulation. The course shows how early coordination avoids costly rework on site. It suits BIM coordinators, project engineers and construction professionals who manage multi-discipline projects.",
-   "logo": "/logos/autodesk2021.svg"
+   "logo": "/logos/navisworks.png"
   },
   {
    "id": "aec-coreldraw",
