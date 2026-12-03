@@ -100,7 +100,7 @@
    "category": "pdm",
    "title": "Autodesk Nastran",
    "description": "Autodesk Nastran is a finite element solver used to test how parts and structures behave under load before anything is built. You learn to prepare geometry, define materials, mesh, apply forces and supports, run linear and nonlinear studies and interpret stress and vibration results. The course emphasises checking results for sense, not just producing colourful plots. It helps design and analysis engineers validate strength, stiffness and safety early and reduce costly physical prototypes.",
-   "logo": "/logos/autodesk2021.svg"
+   "logo": "/logos/nastran.png"
   },
   {
    "id": "pdm-autodesk-fusion-360",
@@ -114,14 +114,14 @@
    "category": "pdm",
    "title": "Autodesk Infraworks",
    "description": "Autodesk InfraWorks helps planners and engineers create and present infrastructure designs in a realistic 3D context. You learn to build a model from real-world terrain, imagery and data, then add roads, bridges, drainage and buildings and compare design options quickly. The course shows how to analyse proposals, create visual stories and share them with clients and stakeholders. It is useful for civil engineers, planners and consultants working on roads, utilities and urban projects.",
-   "logo": "/logos/autodesk2021.svg"
+   "logo": "/logos/infraworks.png"
   },
   {
    "id": "pdm-autodesk-autocad-map-3d",
    "category": "pdm",
    "title": "Autodesk AutoCAD Map 3D",
    "description": "AutoCAD Map 3D brings geographic information system tools into the familiar AutoCAD environment. You learn to bring in maps and survey data from many formats, work with coordinate systems, attach and query attribute data and create thematic maps for planning. The course also covers cleaning drawings and publishing results for others to use. It suits civil engineers, surveyors, utility and town-planning professionals who need accurate spatial data inside their design workflow.",
-   "logo": "/logos/autocad.svg"
+   "logo": "/logos/map-3d.png"
   },
   {
    "id": "pdm-matlab-from-mathworks",
@@ -184,14 +184,14 @@
    "category": "pdm",
    "title": "Autodesk Recap Pro",
    "description": "Autodesk ReCap Pro is used to process laser scans and photos of real places and objects into usable 3D data. You learn to import and register scans, clean unwanted points, measure and annotate, and prepare reality-capture data for design software. The course explains how scan data supports renovation, as-built documentation and inspection projects. It is valuable for surveyors, architects, engineers and construction professionals who work with existing buildings and sites.",
-   "logo": "/logos/autodesk2021.svg"
+   "logo": "/logos/recap-pro.png"
   },
   {
    "id": "pdm-autodesk-raster-design",
    "category": "pdm",
    "title": "Autodesk Raster Design",
    "description": "Autodesk Raster Design helps you work with scanned drawings, maps and aerial images directly inside AutoCAD. You learn to insert and correct raster images, clean up scans, convert raster lines into vector geometry and edit them with familiar tools. The course shows how to bring old paper drawings back to life without redrawing everything. It suits civil, mapping and architecture professionals who handle large collections of legacy drawings and scanned plans.",
-   "logo": "/logos/autodesk2021.svg"
+   "logo": "/logos/raster-design.png"
   },
   {
    "id": "pdm-autodesk-mudbox",
@@ -366,7 +366,7 @@
    "category": "aec",
    "title": "Autodesk Infraworks",
    "description": "Autodesk InfraWorks lets civil and planning professionals build, analyse and present infrastructure projects in a realistic 3D setting. You learn to create a model from terrain, aerial imagery and GIS data, then add roads, bridges, drainage and utilities and test alternatives quickly. The course also covers visualization and sharing results with clients and communities. It suits civil engineers, urban planners and consultants who work on roads, utilities and city-scale projects.",
-   "logo": "/logos/autodesk2021.svg"
+   "logo": "/logos/infraworks.png"
   },
   {
    "id": "aec-arcgis-from-esri",
