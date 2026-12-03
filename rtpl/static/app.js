@@ -10,7 +10,7 @@ const DISPLAY_FONT = "'Space Grotesk', system-ui, sans-serif";
 const MONO_FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 const view = $('#view');
 let COURSES = [], QUALS = [], CATS = [];
-let homeCat = 'pdm', homeQuery = '';
+let homeCat = 'pdm', homeQuery = '', welcomed = false;
 const logoMarkImg = new Image();
 logoMarkImg.src = '/logo-mark.png';
 
@@ -750,6 +750,34 @@ function initCoupon(course) {
   return {unlock};
 }
 
+/* ---------------------------------------------------------------- welcome modal */
+const welcomeModal = $('#welcome-modal');
+function closeWelcome() {
+  if (!welcomeModal || welcomeModal.hidden || welcomeModal.classList.contains('closing')) return;
+  welcomed = true;
+  document.body.classList.remove('modal-open');
+  if (reduceMotion) { welcomeModal.hidden = true; return; }
+  welcomeModal.classList.add('closing');
+  setTimeout(() => {
+    welcomeModal.hidden = true;
+    welcomeModal.classList.remove('closing');
+  }, 220);
+}
+function showWelcome() {
+  if (welcomed || !welcomeModal) return;
+  welcomed = true;
+  welcomeModal.hidden = false;
+  document.body.classList.add('modal-open');
+  const cta = $('#welcome-cta');
+  if (cta) setTimeout(() => cta.focus(), 80);
+}
+if (welcomeModal) {
+  $('#welcome-close').addEventListener('click', closeWelcome);
+  $('#welcome-cta').addEventListener('click', closeWelcome);
+  welcomeModal.addEventListener('click', e => { if (e.target === welcomeModal) closeWelcome(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !welcomeModal.hidden) closeWelcome(); });
+}
+
 /* ---------------------------------------------------------------- router */
 async function route() {
   window.scrollTo({top: 0});
@@ -765,7 +793,13 @@ async function route() {
   const hash = location.hash.replace(/^#/, '');
   const m = hash.match(/^\/course\/([\w-]+)$/), k = hash.match(/^\/cat\/([\w-]+)$/);
   const course = m && COURSES.find(c => c.id === m[1]);
-  course ? renderCourse(course) : renderHome(k && k[1]);
+  if (course) {
+    closeWelcome();
+    renderCourse(course);
+  } else {
+    renderHome(k && k[1]);
+    showWelcome();
+  }
 }
 addEventListener('hashchange', route);
 route();

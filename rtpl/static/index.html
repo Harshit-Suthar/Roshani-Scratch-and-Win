@@ -27,6 +27,42 @@
   <span>© <span id="year"></span> Roshani Technologies Pvt. Ltd. All rights reserved.</span>
 </footer>
 
+<div class="welcome-backdrop" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
+  <div class="welcome-card">
+    <button class="welcome-close" id="welcome-close" type="button" aria-label="Close welcome popup">&times;</button>
+    <div class="welcome-logo">
+      <img src="/logo-full.png" alt="Roshani Technologies Pvt. Ltd.">
+    </div>
+    <div class="welcome-stage" aria-hidden="true">
+      <span class="spark-dot d1"></span>
+      <span class="spark-dot d2"></span>
+      <span class="spark-dot d3"></span>
+      <span class="spark-dot d4"></span>
+      <div class="mini-ticket">
+        <div class="mini-head">
+          <span class="mini-mark"><img src="/logo-mark.png" alt=""></span>
+          <span>SCRATCH &amp; WIN OFFER</span>
+        </div>
+        <div class="mini-scratch">
+          <div class="mini-prize">
+            <small>GUARANTEED COURSE DISCOUNT</small>
+            <strong>WIN 5% TO 10% OFF</strong>
+          </div>
+          <div class="mini-foil"></div>
+          <div class="mini-coin">R</div>
+        </div>
+      </div>
+    </div>
+    <span class="welcome-kicker">Welcome</span>
+    <h2 class="welcome-title" id="welcome-title">Roshani Technologies Pvt. Ltd. welcomes you!</h2>
+    <p class="welcome-msg">You have an exciting opportunity to scratch and win <strong>5% to 10% OFF</strong> on our courses.</p>
+    <div class="welcome-actions">
+      <button class="btn welcome-cta" id="welcome-cta" type="button">Explore Courses &amp; Scratch <span>&rarr;</span></button>
+    </div>
+    <p class="welcome-note">Pick any course · Fill your details · Scratch &amp; claim your coupon</p>
+  </div>
+</div>
+
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="/app.js"></script>
