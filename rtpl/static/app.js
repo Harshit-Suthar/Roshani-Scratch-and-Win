@@ -611,6 +611,23 @@ function initCoupon(course) {
     pg.addColorStop(1, '#111419');
     tc.fillStyle = pg;
     tc.fillRect(px, py, pw, ph);
+
+    // subtle diagonal repeating watermark inside revealed prize panel
+    tc.save();
+    tc.translate(px + pw / 2, py + ph / 2);
+    tc.rotate(-0.38);
+    tc.font = `800 13px ${BODY_FONT}`;
+    tc.fillStyle = 'rgba(244,241,234,0.065)';
+    tc.textAlign = 'left';
+    tc.textBaseline = 'middle';
+    const wmText = 'ROSHANI TECHNOLOGY PVT LTD   ✦   ';
+    const wmW = tc.measureText(wmText).width;
+    for (let y = -ph, row = 0; y <= ph; y += 34, row++) {
+      for (let x = -pw - wmW; x <= pw + wmW; x += wmW) {
+        tc.fillText(wmText, x + (row % 2 ? wmW / 2 : 0), y);
+      }
+    }
+    tc.restore();
     tc.restore();
 
     tc.strokeStyle = '#384150';
