@@ -14,6 +14,32 @@ let homeCat = 'pdm', homeQuery = '', welcomed = false;
 const logoMarkImg = new Image();
 logoMarkImg.src = '/logo-mark.png';
 
+/* ---------------------------------------------------------------- theme */
+(function initTheme() {
+  const KEY = 'rtpl_theme';
+  const btn = $('#theme-toggle');
+  const apply = mode => {
+    const light = mode === 'light';
+    document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+    if (btn) {
+      btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+      const icon = $('.theme-icon', btn), label = $('.theme-label', btn);
+      if (icon) icon.textContent = light ? '🌙' : '☀️';
+      if (label) label.textContent = light ? 'Dark' : 'Light';
+    }
+  };
+  let saved = 'dark';
+  try { saved = localStorage.getItem(KEY) || 'dark'; } catch {}
+  apply(saved);
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      apply(next);
+      try { localStorage.setItem(KEY, next); } catch {}
+    });
+  }
+})();
+
 const SVG = {
   pdm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.72 0-1.25.4-1.51 1z"/></svg>',
   aec: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9v12"/><path d="M15 9v12"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>',

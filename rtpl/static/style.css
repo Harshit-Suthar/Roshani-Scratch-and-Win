@@ -2,6 +2,7 @@
   --bg:#13161b;
   --surface:#1b2028;
   --surface-2:#232934;
+  --card:#1b2028;
   --input-bg:#12161c;
   --ink:#f4f1ea;
   --muted:#a1a8b5;
@@ -19,6 +20,26 @@
   --body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --radius:14px;
+}
+
+:root[data-theme="light"]{
+  --bg:#f6f7fb;
+  --surface:#ffffff;
+  --surface-2:#eef1f7;
+  --card:#ffffff;
+  --input-bg:#f8fafc;
+  --ink:#131824;
+  --muted:#4b5565;
+  --subtle:#64748b;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --amber:#d97706;
+  --amber-hover:#b45309;
+  --amber-soft:rgba(217,119,6,.12);
+  --teal:#0d9488;
+  --teal-soft:rgba(13,148,136,.12);
+  --red:#dc2626;
+  --red-soft:rgba(220,38,38,.10);
 }
 
 *{box-sizing:border-box}
@@ -52,6 +73,47 @@ main{flex:1}
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
+}
+:root[data-theme="light"] body{
+  background-image:
+    linear-gradient(to right, rgba(15,23,42,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,23,42,.045) 1px, transparent 1px);
+}
+:root[data-theme="light"] .topbar{
+  background:rgba(246,247,251,.92);
+}
+:root[data-theme="light"] .welcome-card{
+  background:linear-gradient(180deg, #ffffff 0%, #f4f6fb 100%);
+  box-shadow:0 24px 56px rgba(15,23,42,.18);
+}
+:root[data-theme="light"] .team-photo{
+  background:#eef2f6;
+}
+.topbar-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.theme-toggle{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 13px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:border-color .15s, background .15s, transform .15s;
+}
+.theme-toggle:hover{
+  border-color:var(--amber);
+  background:var(--surface-2);
+}
+.theme-toggle:active{
+  transform:scale(.97);
 }
 .topbar-in{
   max-width:1140px;
