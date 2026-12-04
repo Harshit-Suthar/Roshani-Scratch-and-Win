@@ -289,7 +289,7 @@
    "category": "aec",
    "title": "SP3D*, E3D*, PDMS*, PDS*",
    "description": "SP3D, E3D, PDMS and PDS are major 3D plant design systems used in oil, gas, petrochemical and power projects. You learn the principles of plant layout, equipment placement, piping routing, supports and structures, and how these models produce isometrics and material take-offs. The course highlights standard industry practice and discipline coordination. It is aimed at piping, mechanical and civil engineers who want to enter or grow within plant engineering and EPC companies.",
-   "logo": "/logos/aveva.png"
+   "logo": "/logos/sp3d.png?v=3"
   },
   {
    "id": "aec-lumion-enscape-v-ray",
@@ -387,7 +387,7 @@
    "category": "aec",
    "title": "Autodesk Navisworks Manage",
    "description": "Navisworks Manage combines models from different disciplines so teams can review, coordinate and plan a project before building it. You learn to merge files from several design tools, run clash detection, create viewpoints and markups, and link models to a schedule for 4D simulation. The course shows how early coordination avoids costly rework on site. It suits BIM coordinators, project engineers and construction professionals who manage multi-discipline projects.",
-   "logo": "/logos/navisworks.png"
+   "logo": "/logos/navisworks.png?v=3"
   },
   {
    "id": "aec-coreldraw",
@@ -401,21 +401,21 @@
    "category": "aec",
    "title": "Adobe Photoshop",
    "description": "Adobe Photoshop is the standard tool for editing and creating images. You learn to work with layers and selections, retouch and correct photos, use masks and blending, work with text and effects and prepare images for print and web. The course also touches on presenting design and architectural visuals more attractively. It suits designers, photographers, architecture and interior students and anyone who wants professional image-editing skills.",
-   "logo": "/logos/photoshop.svg"
+   "logo": "/logos/photoshop.png?v=3"
   },
   {
    "id": "aec-adobe-illustrator",
    "category": "aec",
    "title": "Adobe Illustrator",
    "description": "Adobe Illustrator is the leading tool for vector illustration, logos and scalable graphics. You learn to use the pen tool, shapes and paths, colour and gradients, typography and layers, and how to export clean artwork for print and digital use. Hands-on exercises cover logos, icons, posters and presentation graphics. It is an excellent choice for designers, architecture and interior students and professionals who want crisp, professional visual communication.",
-   "logo": "/logos/illustrator.svg"
+   "logo": "/logos/illustrator.png?v=3"
   },
   {
    "id": "aec-adobe-indesign",
    "category": "aec",
    "title": "Adobe InDesign",
    "description": "Adobe InDesign is the professional tool for laying out multi-page documents such as brochures, magazines, portfolios and reports. You learn to set up pages and grids, work with text styles, images and master pages, and prepare files for print and digital publishing. The course emphasises consistent, tidy layouts that look polished. It suits architects, designers and students who want to present their work in a professional portfolio or publication.",
-   "logo": "/logos/indesign.svg"
+   "logo": "/logos/indesign.png?v=3"
   },
   {
    "id": "aec-theory-of-piping-design",
