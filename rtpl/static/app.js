@@ -153,6 +153,15 @@ function renderHome(catId) {
     </div>
     <section class="grid" id="grid" aria-live="polite"></section>
     <p class="fine">Limited to one coupon per person across all courses.</p>
+    <section class="leadership-sec" aria-label="Our Leadership">
+      <div class="leadership-head">
+        <span class="eyebrow">Our Leadership</span>
+        <h2>Organizational Hierarchy</h2>
+      </div>
+      <div class="leadership-frame">
+        <img src="/roshani_hierarchy_chart.png" alt="Roshani Technologies Pvt. Ltd. Organizational Hierarchy" loading="lazy">
+      </div>
+    </section>
   </div>`;
 
   drawGrid();

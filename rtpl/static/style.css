@@ -1066,6 +1066,36 @@ body.modal-open{overflow:hidden}
   animation:wStep .45s .42s cubic-bezier(.2,.8,.2,1) both;
 }
 
+.leadership-sec{
+  margin-top:42px;
+  padding-top:34px;
+  border-top:1px solid var(--line);
+}
+.leadership-head{
+  text-align:center;
+  margin-bottom:20px;
+}
+.leadership-head h2{
+  margin:8px 0 0;
+  font-family:var(--display);
+  font-size:clamp(22px,4vw,28px);
+  color:var(--ink);
+}
+.leadership-frame{
+  max-width:960px;
+  margin:0 auto;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid var(--line-strong);
+  background:var(--card);
+  box-shadow:0 16px 40px rgba(0,0,0,.28);
+}
+.leadership-frame img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
