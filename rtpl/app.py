@@ -836,11 +836,11 @@ def headers(resp):
     resp.headers["X-Content-Type-Options"] = "nosniff"
     resp.headers["Referrer-Policy"] = "same-origin"
     if request.path == "/api/courses":
-        resp.headers["Cache-Control"] = "public, max-age=300"
+        resp.headers["Cache-Control"] = "public, max-age=30"
     elif request.path.startswith(("/api/", "/admin/")):
         resp.headers["Cache-Control"] = "no-store"
     elif request.path.endswith((".png", ".jpg", ".jpeg", ".svg", ".webp", ".ico")):
-        resp.headers["Cache-Control"] = "public, max-age=86400"
+        resp.headers["Cache-Control"] = "public, max-age=3600"
     elif request.path.endswith((".css", ".js")):
         resp.headers["Cache-Control"] = "public, max-age=600"
     return resp

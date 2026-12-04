@@ -30,14 +30,14 @@
    "category": "pdm",
    "title": "AutoCAD Mechanical",
    "description": "AutoCAD Mechanical extends standard AutoCAD with tools built for machine design and manufacturing drawings. You learn to create accurate 2D part and assembly drawings, use the standard parts and fasteners library, and add dimensions, tolerances, surface finish and weld symbols the way shop floors expect. The course also covers bills of materials, balloons, layer management and drawing templates, so your drawings are consistent, easy to edit and ready for production. It suits mechanical students, draftsmen and design engineers.",
-   "logo": "/logos/autocad-mechanical.png"
+   "logo": "/logos/autocad-mechanical.png?v=2"
   },
   {
    "id": "pdm-catia",
    "category": "pdm",
    "title": "CATIA",
    "description": "CATIA is a high-end 3D design platform widely used in automotive, aerospace and heavy engineering. This course takes you from sketching and part modelling to assembly design, drafting and surface modelling. You learn how to build parametric models, apply constraints, manage design changes and produce production-ready drawings. Practical exercises on real mechanical components help you think like a product designer, making the course a strong step for students and engineers aiming at core design roles.",
-   "logo": "/logos/catia.png"
+   "logo": "/logos/catia.png?v=2"
   },
   {
    "id": "pdm-inventor-professional",
@@ -93,7 +93,7 @@
    "category": "pdm",
    "title": "Eplan Electrical p8*",
    "description": "Eplan Electrical P8 is a professional tool for designing electrical control systems and panel documentation. You learn to create projects, draw circuit diagrams with standard symbols, use macros and a device database, and generate cross-references, terminal plans and parts lists automatically. The course shows how a single, well-structured project reduces errors and saves time compared with manual drawing. It suits electrical engineers, panel designers and automation professionals who want modern, standards-based documentation skills.",
-   "logo": "/logos/eplan.png"
+   "logo": "/logos/eplan.png?v=2"
   },
   {
    "id": "pdm-autocad-electrical",
@@ -142,7 +142,7 @@
    "category": "pdm",
    "title": "Advanced MS Office with AI",
    "description": "This course upgrades everyday Word, Excel and PowerPoint skills with advanced features and modern AI assistants. You learn powerful Excel formulas, pivot tables, dashboards and data cleaning, professional document and report formatting, and clean, persuasive presentation design. You also practise using AI tools to draft content, summarise information and automate routine work responsibly. It is ideal for students, office staff and professionals who want to work faster, make fewer errors and stand out at work.",
-   "logo": "/logos/msoffice.png"
+   "logo": "/logos/msoffice.png?v=2"
   },
   {
    "id": "pdm-tally-with-gst",
@@ -184,7 +184,7 @@
    "category": "pdm",
    "title": "VR using Trezi*",
    "description": "Trezi lets you turn building and product designs into immersive virtual reality walkthroughs you can explore and share. You learn to bring in 3D models, set materials and lighting, move through the space and make quick design changes while viewing the result in real time. The course shows how VR helps clients understand a design before it is built and speeds up decisions. It suits architects, interior designers and engineers who want to present ideas more convincingly.",
-   "logo": "/logos/trezi.png"
+   "logo": "/logos/trezi.png?v=2"
   },
   {
    "id": "pdm-autodesk-recap-pro",
@@ -198,14 +198,14 @@
    "category": "pdm",
    "title": "Autodesk Raster Design",
    "description": "Autodesk Raster Design helps you work with scanned drawings, maps and aerial images directly inside AutoCAD. You learn to insert and correct raster images, clean up scans, convert raster lines into vector geometry and edit them with familiar tools. The course shows how to bring old paper drawings back to life without redrawing everything. It suits civil, mapping and architecture professionals who handle large collections of legacy drawings and scanned plans.",
-   "logo": "/logos/raster-design.png"
+   "logo": "/logos/raster-design.png?v=2"
   },
   {
    "id": "pdm-autodesk-mudbox",
    "category": "pdm",
    "title": "Autodesk Mudbox",
    "description": "Autodesk Mudbox is a digital sculpting and painting tool for creating detailed 3D models. You learn to sculpt with brushes, add fine surface detail, paint textures directly on the model and prepare it for use in other 3D software. The course builds an artistic feel for form while teaching a clean, practical workflow. It is a good fit for designers, animators and visualization artists who want to create organic shapes, characters and realistic surface detail.",
-   "logo": "/logos/mudbox.png"
+   "logo": "/logos/mudbox.png?v=2"
   },
   {
    "id": "pdm-autodesk-showcase",
@@ -226,7 +226,7 @@
    "category": "pdm",
    "title": "Primavera*",
    "description": "Primavera is a professional scheduling tool for large, complex projects such as construction, infrastructure and industrial plants. You learn to set up a project, build the work breakdown structure, link activities, assign resources and costs, and calculate the critical path. The course covers updating progress, comparing against baselines and producing clear schedule reports. It is well suited to planning engineers, site managers and project controllers who handle large schedules.",
-   "logo": "/logos/primavera.png"
+   "logo": "/logos/primavera.png?v=2"
   },
   {
    "id": "pdm-theory-of-finite-element-analysis",
