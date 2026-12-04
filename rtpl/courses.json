@@ -449,31 +449,36 @@
    "id": "pro-nav-nirman",
    "category": "pro",
    "title": "Nav-Nirman",
-   "description": "Nav-Nirman is a forward-looking professional programme focused on modern product creation, innovative problem-solving and practical engineering workflows. You learn how to move from an initial concept to structured planning, digital prototyping and real-world execution. Hands-on exercises train you to evaluate feasibility, optimize resources and refine designs step by step. You also build confidence in presenting technical ideas clearly to teams and stakeholders. It suits students and aspiring professionals who want to create impactful solutions from the ground up."
+   "description": "Nav-Nirman is a forward-looking professional programme focused on modern product creation, innovative problem-solving and practical engineering workflows. You learn how to move from an initial concept to structured planning, digital prototyping and real-world execution. Hands-on exercises train you to evaluate feasibility, optimize resources and refine designs step by step. You also build confidence in presenting technical ideas clearly to teams and stakeholders. It suits students and aspiring professionals who want to create impactful solutions from the ground up.",
+   "logo": "/logos/pro-nav-nirman.png"
   },
   {
    "id": "pro-rachnakar",
    "category": "pro",
    "title": "Rachnakar",
-   "description": "Rachnakar develops your creative and technical craft for designing functional, well-detailed projects across modern industry domains. You explore design thinking, visual composition, structural clarity and iterative refinement through guided studio-style tasks. The course emphasizes turning raw ideas into polished, buildable outputs using disciplined workflows and review checklists. Regular critiques help you sharpen attention to detail and communicate design intent effectively. It is ideal for learners who want to combine imagination with professional execution."
+   "description": "Rachnakar develops your creative and technical craft for designing functional, well-detailed projects across modern industry domains. You explore design thinking, visual composition, structural clarity and iterative refinement through guided studio-style tasks. The course emphasizes turning raw ideas into polished, buildable outputs using disciplined workflows and review checklists. Regular critiques help you sharpen attention to detail and communicate design intent effectively. It is ideal for learners who want to combine imagination with professional execution.",
+   "logo": "/logos/pro-rachnakar.png"
   },
   {
    "id": "pro-prayojanarthak-nirman",
    "category": "pro",
    "title": "Prayojanarthak Nirman",
-   "description": "Prayojanarthak Nirman focuses on purposeful, goal-driven development where every design and engineering decision serves a clear real-world need. You learn requirement analysis, functional planning, workflow coordination and quality verification from start to finish. Practical case studies show how to align technical specifications with usability, cost and long-term reliability. You also practice documenting work cleanly so projects are easy to scale and maintain. It suits engineers, designers and graduates aiming to deliver structured, outcome-oriented projects."
+   "description": "Prayojanarthak Nirman focuses on purposeful, goal-driven development where every design and engineering decision serves a clear real-world need. You learn requirement analysis, functional planning, workflow coordination and quality verification from start to finish. Practical case studies show how to align technical specifications with usability, cost and long-term reliability. You also practice documenting work cleanly so projects are easy to scale and maintain. It suits engineers, designers and graduates aiming to deliver structured, outcome-oriented projects.",
+   "logo": "/logos/pro-prayojanarthak-nirman.png"
   },
   {
    "id": "pro-lakshya-nirman",
    "category": "pro",
    "title": "Lakshya Nirman",
-   "description": "Lakshya Nirman prepares you for milestone-based project execution, technical leadership and career readiness in competitive industries. You learn how to break complex goals into actionable schedules, track deliverables, manage risks and collaborate effectively across teams. Applied exercises simulate real project timelines so you build speed, accountability and decision-making clarity. You also learn how to present progress reports and technical outcomes professionally. It is built for ambitious students and working professionals targeting leadership roles."
+   "description": "Lakshya Nirman prepares you for milestone-based project execution, technical leadership and career readiness in competitive industries. You learn how to break complex goals into actionable schedules, track deliverables, manage risks and collaborate effectively across teams. Applied exercises simulate real project timelines so you build speed, accountability and decision-making clarity. You also learn how to present progress reports and technical outcomes professionally. It is built for ambitious students and working professionals targeting leadership roles.",
+   "logo": "/logos/pro-lakshya-nirman.png"
   },
   {
    "id": "pro-code-yodha",
    "category": "pro",
    "title": "Code Yodha",
-   "description": "Code Yodha is an intensive programming and problem-solving course designed to build strong coding fundamentals and real-world software skills. You learn structured logic, clean code practices, debugging techniques and how to break down complex problems into reliable modules. Hands-on coding challenges and mini-projects help you gain fluency in building, testing and improving applications. You also learn version control basics and collaborative development habits used by modern engineering teams. It suits beginners and aspiring developers aiming for software and automation roles."
+   "description": "Code Yodha is an intensive programming and problem-solving course designed to build strong coding fundamentals and real-world software skills. You learn structured logic, clean code practices, debugging techniques and how to break down complex problems into reliable modules. Hands-on coding challenges and mini-projects help you gain fluency in building, testing and improving applications. You also learn version control basics and collaborative development habits used by modern engineering teams. It suits beginners and aspiring developers aiming for software and automation roles.",
+   "logo": "/logos/pro-code-yodha.png"
   }
  ],
  "prizes": [
