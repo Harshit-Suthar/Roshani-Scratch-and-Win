@@ -341,8 +341,9 @@ def gsheet_webhook():
     url = os.environ.get("RTPL_GSHEET_WEBHOOK", "").strip()
     if url:
         return url
-    if GSHEET_WEBHOOK_PATH.exists():
-        return GSHEET_WEBHOOK_PATH.read_text(encoding="utf-8").strip()
+    for path in (GSHEET_WEBHOOK_PATH, BASE / "data" / "gsheet_webhook.txt"):
+        if path.exists():
+            return path.read_text(encoding="utf-8").strip()
     return ""
 
 
@@ -534,11 +535,12 @@ def init():
         rebuild_index()
     PENDING.update(read_json(PENDING_PATH, {}))
     GS_STATUS["configured"] = bool(gsheet_webhook() or (GSHEET_ID and shutil.which("gsheets")))
-    for fn in (excel_worker, gsheet_worker, pending_worker):
-        threading.Thread(target=fn, daemon=True, name=fn.__name__).start()
-    EXCEL_WAKE.set()
-    GS_WAKE.set()                                  # push anything left over from last time
-    atexit.register(_shutdown)
+    if not IS_VERCEL:
+        for fn in (excel_worker, gsheet_worker, pending_worker):
+            threading.Thread(target=fn, daemon=True, name=fn.__name__).start()
+        EXCEL_WAKE.set()
+        GS_WAKE.set()                                  # push anything left over from last time
+        atexit.register(_shutdown)
 
 
 def _shutdown():
