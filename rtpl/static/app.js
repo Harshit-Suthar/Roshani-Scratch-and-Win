@@ -186,13 +186,13 @@ function renderHome(catId) {
       </div>
       <div class="team-grid">
         <article class="team-card">
-          <div class="team-photo"><img src="/team/dipak-shah.jpg" alt="Dipak O. Shah" loading="lazy"></div>
-          <h3>Dipak O. Shah</h3>
+          <div class="team-photo"><img src="/team/dipak-shah.jpg" alt="Dipak O Shah" loading="lazy"></div>
+          <h3>Dipak O Shah</h3>
           <span>Director</span>
         </article>
         <article class="team-card">
-          <div class="team-photo"><img src="/team/jagruti-mam.jpg" alt="Jagruti D. Shah" loading="lazy"></div>
-          <h3>Jagruti D. Shah</h3>
+          <div class="team-photo"><img src="/team/jagruti-mam.jpg" alt="Jagruti D Shah" loading="lazy"></div>
+          <h3>Jagruti D Shah</h3>
           <span>Director</span>
         </article>
         <article class="team-card">
@@ -201,13 +201,13 @@ function renderHome(catId) {
           <span>Leadership</span>
         </article>
         <article class="team-card">
-          <div class="team-photo"><img src="/team/ujala-shah.jpg" alt="Ujala D. Shah" loading="lazy"></div>
-          <h3>Ujala D. Shah</h3>
+          <div class="team-photo"><img src="/team/ujala-shah.jpg" alt="Ujala D Shah" loading="lazy"></div>
+          <h3>Ujala D Shah</h3>
           <span>Technical Director</span>
         </article>
         <article class="team-card">
-          <div class="team-photo"><img src="/team/nachiket-shah.jpg" alt="Nachiket D. Shah" loading="lazy"></div>
-          <h3>Nachiket D. Shah</h3>
+          <div class="team-photo"><img src="/team/nachiket-shah.jpg" alt="Nachiket D Shah" loading="lazy"></div>
+          <h3>Nachiket D Shah</h3>
           <span>CEO</span>
         </article>
       </div>
