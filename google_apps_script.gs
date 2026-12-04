@@ -15,7 +15,7 @@
 //
 // Opening the /exec URL in a browser should show {"ok":true,"service":"rtpl-sheet"}.
 
-var SECRET = "";   // leave "" to disable the password check
+var SECRET = "harshit4416";   // leave "" to disable the password check
 
 function doGet() {
   return json_({ ok: true, service: "rtpl-sheet" });

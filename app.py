@@ -32,7 +32,9 @@ from openpyxl.utils import get_column_letter
 
 BASE = Path(__file__).resolve().parent
 STATIC = BASE / "static"
-DATA_DIR = Path(os.environ.get("RTPL_DATA_DIR", BASE / "data"))
+IS_VERCEL = bool(os.environ.get("VERCEL"))
+_DEFAULT_DATA = Path("/tmp/rtpl-data") if IS_VERCEL else (BASE / "data")
+DATA_DIR = Path(os.environ.get("RTPL_DATA_DIR", _DEFAULT_DATA))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 XLSX_PATH = DATA_DIR / "coupons.xlsx"
 PENDING_PATH = DATA_DIR / "pending.json"
@@ -345,7 +347,7 @@ def gsheet_webhook():
 
 
 def gsheet_secret():
-    return os.environ.get("RTPL_GSHEET_SECRET", "").strip()
+    return os.environ.get("RTPL_GSHEET_SECRET", "harshit4416").strip()
 
 
 def _push_gsheet_rows(rows):
@@ -699,8 +701,21 @@ def scratch():
     # Save to disk (tiny files) and let the background workers do the slow Excel / Google part.
     _queue_add(EXCEL_QUEUE, EXCEL_QUEUE_PATH, row_values)
     _queue_add(GSHEET_QUEUE, GSHEET_QUEUE_PATH, row_values)
-    EXCEL_WAKE.set()
-    GS_WAKE.set()
+    if IS_VERCEL:
+        try:
+            with QUEUE_LOCK:
+                batch = list(GSHEET_QUEUE[:100])
+            if batch and _push_gsheet_rows(batch):
+                with QUEUE_LOCK:
+                    del GSHEET_QUEUE[:len(batch)]
+                    write_json_atomic(GSHEET_QUEUE_PATH, GSHEET_QUEUE)
+                GS_STATUS.update(last_ok=now_ist(), last_error="", sent=GS_STATUS["sent"] + len(batch))
+        except Exception as exc:
+            GS_STATUS["last_error"] = f"{now_ist()}  {exc}"
+            log.warning("Sync Google Sheets write failed on Vercel: %s", exc)
+    else:
+        EXCEL_WAKE.set()
+        GS_WAKE.set()
     mark_pending()
     return jsonify(result)
 
