@@ -212,13 +212,13 @@ main{flex:1}
 /* ---------- categories & search ---------- */
 .cats{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(3,1fr);
   gap:14px;
   max-width:1140px;
   margin:24px auto 0;
   padding:0 clamp(16px,4vw,32px);
 }
-@media(max-width:720px){.cats{grid-template-columns:1fr}}
+@media(max-width:900px){.cats{grid-template-columns:1fr}}
 .cat{
   display:flex;
   align-items:center;
