@@ -527,19 +527,23 @@ def draw_prize(counts):
     _PRIZE_DECK = [lbl for lbl in _PRIZE_DECK if lbl in by_label]
     if not _PRIZE_DECK:
         _PRIZE_DECK = _build_shuffled_deck(eligible)
+    else:
+        # Reshuffle the remaining deck on every draw
+        RNG.shuffle(_PRIZE_DECK)
 
     # Prefer a different prize than the immediately preceding one when possible
     chosen_idx = None
     if len(by_label) > 1 and _LAST_PRIZE_LABEL is not None:
-        for i, lbl in enumerate(_PRIZE_DECK):
-            if lbl != _LAST_PRIZE_LABEL:
-                chosen_idx = i
-                break
+        candidates = [i for i, lbl in enumerate(_PRIZE_DECK) if lbl != _LAST_PRIZE_LABEL]
+        if candidates:
+            chosen_idx = RNG.choice(candidates)
 
     if chosen_idx is None:
-        chosen_idx = 0
+        chosen_idx = RNG.randrange(len(_PRIZE_DECK))
 
     chosen_label = _PRIZE_DECK.pop(chosen_idx)
+    if _PRIZE_DECK:
+        RNG.shuffle(_PRIZE_DECK)
     _LAST_PRIZE_LABEL = chosen_label
     return by_label[chosen_label]
 
