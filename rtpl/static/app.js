@@ -419,7 +419,7 @@ function initCoupon(course) {
     fctx.save();
     fctx.globalCompositeOperation = 'destination-out';
     fctx.lineCap = 'round'; fctx.lineJoin = 'round';
-    fctx.lineWidth = Math.max(30, W * 0.075);
+    fctx.lineWidth = Math.max(34, W * 0.085);
     fctx.beginPath(); fctx.moveTo(a.x, a.y); fctx.lineTo(b.x + .01, b.y); fctx.stroke();
     fctx.restore();
   }
@@ -435,7 +435,7 @@ function initCoupon(course) {
     if (timer) return;
     timer = setTimeout(async () => {
       timer = 0;
-      if (st.done || !st.claim || coverage() < 0.5) return;
+      if (st.done || !st.claim || coverage() < 0.30) return;
       try { await st.claim; } catch { return; }
       finish();
     }, 120);
@@ -492,6 +492,7 @@ function initCoupon(course) {
   function finish() {
     if (st.done) return;
     st.done = true;
+    st.drawing = false;
     foil.classList.add('gone');
     autoBtn.hidden = true;
     actions.hidden = false;
