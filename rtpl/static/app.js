@@ -295,6 +295,7 @@ function renderCourse(c) {
           </div>
           <div class="ticket-holder" id="ticket-holder" hidden><span>Issued to</span><strong id="holder-name"></strong></div>
           <p class="ticket-foot">ONE COUPON PER PERSON · ${esc(c.title.toUpperCase())}</p>
+          <p class="ticket-tnc">* Terms and Conditions Apply</p>
         </div>
       </div>
     </div>
@@ -539,7 +540,7 @@ function initCoupon(course) {
       <div class="rays"></div>
       <div class="reveal-in">
         <span class="tag">${p.win ? 'Congratulations, ' : 'Thank you, '}${esc(fullName)}${p.win ? '!' : '.'}</span>
-        <div class="prize ${p.win ? '' : 'small'}">${esc(p.label)}</div>
+        <div class="prize ${p.win ? '' : 'small'}">${esc(p.label)}${p.win ? '*' : ''}</div>
         <p class="pdetail">${esc(p.detail)}</p>
         <div class="code"><span>${esc(res.code)}</span><button class="copy" type="button" aria-label="Copy coupon code">Copy</button></div>
       </div>`;
@@ -706,7 +707,7 @@ function initCoupon(course) {
     tc.fillStyle = '#2fb89a';
     tc.fillText(tagText, cx, py + 52);
 
-    const prizeLabel = String(res.prize.label || '');
+    const prizeLabel = String(res.prize.label || '') + (res.prize.win ? '*' : '');
     const pSize = fitText(tc, prizeLabel, s => `700 ${s}px ${DISPLAY_FONT}`, res.prize.win ? 70 : 40, 24, pw - 56);
     tc.fillStyle = res.prize.win ? '#f2a93b' : '#f4f1ea';
     tc.font = `700 ${pSize}px ${DISPLAY_FONT}`;
@@ -759,7 +760,9 @@ function initCoupon(course) {
     tc.fillStyle = '#7c8494';
     const footText = `ONE COUPON PER PERSON · ${String(res.course || course.title).toUpperCase()} · ${res.scratchedAt || ''} IST`;
     fitText(tc, footText, s => `700 ${s}px ${BODY_FONT}`, 12, 9.5, tw - 64);
-    tc.fillText(footText, tw / 2, th - 26);
+    tc.fillText(footText, tw / 2, th - 33);
+    tc.font = `500 10.5px ${BODY_FONT}`;
+    tc.fillText('* Terms and Conditions Apply', tw / 2, th - 15);
 
     // cut semicircular notches
     tc.globalCompositeOperation = 'destination-out';
