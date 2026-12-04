@@ -191,8 +191,8 @@ function renderHome(catId) {
           <span>Director</span>
         </article>
         <article class="team-card">
-          <div class="team-photo"><img src="/team/jagruti-mam.jpg" alt="Jagruti Mam" loading="lazy"></div>
-          <h3>Jagruti Mam</h3>
+          <div class="team-photo"><img src="/team/jagruti-mam.jpg" alt="Jagruti D. Shah" loading="lazy"></div>
+          <h3>Jagruti D. Shah</h3>
           <span>Director</span>
         </article>
         <article class="team-card">
