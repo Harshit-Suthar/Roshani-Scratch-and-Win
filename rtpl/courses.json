@@ -261,14 +261,14 @@
    "category": "aec",
    "title": "Autodesk Revit Dynamo",
    "description": "Dynamo is a visual programming tool that works with Revit to automate modelling and data tasks without writing traditional code. You learn to connect nodes into simple graphs, create and modify Revit elements, read and write parameters and move data to and from Excel. The course shows how to generate repetitive geometry and check models automatically. It suits BIM users and designers who want to save time and explore design options with computational methods.",
-   "logo": "/logos/revit.svg"
+   "logo": "/logos/revit-dynamo.png?v=3"
   },
   {
    "id": "aec-autocad-p-and-id-plant-3d",
    "category": "aec",
    "title": "AutoCAD P & ID, Plant 3D",
    "description": "AutoCAD P&ID and Plant 3D are used to design process plants, piping and industrial facilities. You learn to draw intelligent piping and instrumentation diagrams, then build a connected 3D plant model with equipment, pipes, supports and structures. The course covers generating isometrics, material reports and orthographic drawings straight from the model. It is valuable for piping designers, process and mechanical engineers working in oil, gas, chemical and power industries.",
-   "logo": "/logos/plant-3d.png"
+   "logo": "/logos/plant-3d.png?v=3"
   },
   {
    "id": "aec-microstation-staad-pro",
@@ -296,7 +296,7 @@
    "category": "aec",
    "title": "Lumion, Enscape, V-Ray",
    "description": "Lumion, Enscape and V-Ray are popular tools for turning 3D building models into realistic images, videos and walkthroughs. You learn to prepare a model, apply materials, set up lighting and environments, place landscaping and people, and output high-quality visuals. The course compares the speed of real-time tools with the control of detailed rendering. It is ideal for architects, interior designers and visualizers who want to present projects in an impressive way.",
-   "logo": "/logos/lumion.png"
+   "logo": "/logos/lumion.png?v=3"
   },
   {
    "id": "aec-autocad-civil-3d",
@@ -338,7 +338,7 @@
    "category": "aec",
    "title": "TwinMotion",
    "description": "Twinmotion is a fast, easy real-time visualization tool that turns design models into lively images, videos and virtual tours. You learn to import models from popular CAD and BIM software, assign materials, place trees, people and vehicles, control weather and lighting and export high-quality results. The course shows how to keep the model synchronised as the design changes. It suits architects and designers who want impressive visuals with a short learning curve.",
-   "logo": "/logos/twinmotion.png"
+   "logo": "/logos/twinmotion.png?v=3"
   },
   {
    "id": "aec-d5-rendering",
@@ -352,7 +352,7 @@
    "category": "aec",
    "title": "Rhinoceros*, Grasshopper*",
    "description": "Rhinoceros is a flexible 3D modelling tool for complex curves and surfaces, and Grasshopper adds visual, rule-based design on top of it. You learn to model precise freeform geometry, then connect components in Grasshopper to create parametric designs that update as inputs change. The course shows how this approach is used in architecture, facade design and product design. It suits designers who want to explore creative forms and generate many design options efficiently.",
-   "logo": "/logos/rhino.svg"
+   "logo": "/logos/rhino.png?v=3"
   },
   {
    "id": "aec-autodesk-forma-autodesk-insight",
