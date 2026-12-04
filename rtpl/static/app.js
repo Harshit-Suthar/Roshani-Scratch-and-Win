@@ -164,7 +164,7 @@ function renderHome(catId) {
     <section class="hero">
       <span class="eyebrow">${esc(COMPANY)}</span>
       <h1 class="display">Pick a course, register &amp; scratch your offer.</h1>
-      <p class="sub">Choose from our PD&amp;M or AEC training programs, enter your details, and scratch your coupon to reveal an instant fee discount.</p>
+      <p class="sub">Choose from our PDM or AEC training programs, enter your details, and scratch your coupon to reveal an instant fee discount.</p>
     </section>
     <div class="cats" role="tablist" aria-label="Course categories">
       ${CATS.map(c => `

@@ -41,7 +41,7 @@ Check `/admin/status?key=...` any time: `waiting_for_google_sheets` should be 0,
 
 Edit `courses.json` (no code changes needed), then restart:
 
-* `categories` - the two tabs on the landing page (PD&M and AEC).
+* `categories` - the two tabs on the landing page (PDM and AEC).
 * `courses` - each has `id` (used in the URL, letters/dashes only), `category` (pdm / aec) and `title`.
   Every course now has a 5-7 line `description`. Optional extras: `duration`, `mode`, `fee`,
   `highlights` (a list), `short` (one line on the card), `icon`. Anything left out is simply not shown.
