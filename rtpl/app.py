@@ -45,7 +45,7 @@ GSHEET_QUEUE_PATH = DATA_DIR / "gsheet_queue.json"
 EXCEL_QUEUE_PATH = DATA_DIR / "excel_queue.json"
 
 # Capacity settings (all can be overridden with environment variables)
-THREADS = int(os.environ.get("RTPL_THREADS", 32))               # simultaneous requests served
+THREADS = int(os.environ.get("RTPL_THREADS", 64))               # simultaneous requests served
 REG_LIMIT = int(os.environ.get("RTPL_REG_LIMIT", 60))            # /api/register per IP per minute
 SCRATCH_LIMIT = int(os.environ.get("RTPL_SCRATCH_LIMIT", 120))   # /api/scratch per IP per minute
 
@@ -147,9 +147,16 @@ def limited(key, limit, window):
 
 
 def write_json_atomic(path, data):
-    tmp = path.with_name(path.name + ".tmp")
+    tmp = path.with_name(f"{path.name}.{threading.get_ident()}.tmp")
     tmp.write_text(json.dumps(data), encoding="utf-8")
-    os.replace(tmp, path)
+    for attempt in range(3):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt == 2:
+                raise
+            time.sleep(0.02)
 
 
 def read_json(path, default):
@@ -828,6 +835,10 @@ def headers(resp):
         resp.headers["Cache-Control"] = "public, max-age=300"
     elif request.path.startswith(("/api/", "/admin/")):
         resp.headers["Cache-Control"] = "no-store"
+    elif request.path.endswith((".png", ".jpg", ".jpeg", ".svg", ".webp", ".ico")):
+        resp.headers["Cache-Control"] = "public, max-age=86400"
+    elif request.path.endswith((".css", ".js")):
+        resp.headers["Cache-Control"] = "public, max-age=600"
     return resp
 
 
@@ -860,7 +871,7 @@ if __name__ == "__main__":
     try:
         from waitress import serve
         # ONE process (keeps the in-memory uniqueness index valid), many threads.
-        serve(app, host=host, port=port, threads=THREADS, connection_limit=1000,
-              backlog=512, channel_timeout=60)
+        serve(app, host=host, port=port, threads=THREADS, connection_limit=2000,
+              backlog=1024, channel_timeout=45)
     except ImportError:
         app.run(host=host, port=port, threaded=True)
