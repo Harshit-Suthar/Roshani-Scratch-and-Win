@@ -490,20 +490,51 @@ def mark_pending():
 
 
 # --------------------------------------------------------------------------- luck + codes
+_PRIZE_DECK = []
+_LAST_PRIZE_LABEL = None
+
+
+def _build_shuffled_deck(eligible):
+    """Build a weighted deck of eligible prizes and shuffle it."""
+    shuffled = list(eligible)
+    RNG.shuffle(shuffled)
+    deck = []
+    for p in shuffled:
+        copies = max(1, int(round(p.get("weight", 1))))
+        deck.extend([p["label"]] * copies)
+    RNG.shuffle(deck)
+    return deck
+
+
 def draw_prize(counts):
+    global _PRIZE_DECK, _LAST_PRIZE_LABEL
     eligible = [
         p for p in PRIZES
         if p.get("limit") is None or counts.get(p["label"], 0) < p["limit"]
     ]
     if not eligible:
         eligible = [p for p in PRIZES if not p["win"]] or PRIZES[-1:]
-    total = sum(p["weight"] for p in eligible)
-    pick = RNG.random() * total
-    for p in eligible:
-        pick -= p["weight"]
-        if pick < 0:
-            return p
-    return eligible[-1]
+
+    by_label = {p["label"]: p for p in eligible}
+    # Keep only labels that are still eligible
+    _PRIZE_DECK = [lbl for lbl in _PRIZE_DECK if lbl in by_label]
+    if not _PRIZE_DECK:
+        _PRIZE_DECK = _build_shuffled_deck(eligible)
+
+    # Prefer a different prize than the immediately preceding one when possible
+    chosen_idx = None
+    if len(by_label) > 1 and _LAST_PRIZE_LABEL is not None:
+        for i, lbl in enumerate(_PRIZE_DECK):
+            if lbl != _LAST_PRIZE_LABEL:
+                chosen_idx = i
+                break
+
+    if chosen_idx is None:
+        chosen_idx = 0
+
+    chosen_label = _PRIZE_DECK.pop(chosen_idx)
+    _LAST_PRIZE_LABEL = chosen_label
+    return by_label[chosen_label]
 
 
 def new_code(existing):
