@@ -1085,19 +1085,54 @@ body.modal-open{overflow:hidden}
   font-size:clamp(22px,4vw,28px);
   color:var(--ink);
 }
-.leadership-frame{
-  max-width:960px;
+.team-grid{
+  max-width:1100px;
   margin:0 auto;
-  border-radius:16px;
-  overflow:hidden;
-  border:1px solid var(--line-strong);
-  background:var(--card);
-  box-shadow:0 16px 40px rgba(0,0,0,.28);
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
+  gap:16px;
 }
-.leadership-frame img{
+.team-card{
+  background:var(--card);
+  border:1px solid var(--line-strong);
+  border-radius:16px;
+  padding:18px 14px 16px;
+  text-align:center;
+  display:grid;
+  justify-items:center;
+  gap:8px;
+}
+.team-photo{
+  width:112px;
+  height:112px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid rgba(242,169,59,.65);
+  background:#0f141e;
+}
+.team-photo img{
   display:block;
   width:100%;
-  height:auto;
+  height:100%;
+  object-fit:cover;
+  object-position:center 15%;
+}
+.team-card h3{
+  margin:4px 0 0;
+  font-family:var(--display);
+  font-size:16px;
+  font-weight:700;
+  color:var(--ink);
+}
+.team-card span{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--amber);
+  background:rgba(242,169,59,.12);
+  border:1px solid rgba(242,169,59,.32);
 }
 
 @media(max-width:560px){
@@ -1107,7 +1142,9 @@ body.modal-open{overflow:hidden}
   .ticket-actions{flex-wrap:wrap;gap:10px}
   .download-btn{width:100%}
   .leadership-sec{margin-top:28px;padding-top:24px}
-  .leadership-frame{border-radius:12px}
+  .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .team-card{padding:14px 10px}
+  .team-photo{width:88px;height:88px}
   .foot{padding:20px 14px 24px}
 }
 

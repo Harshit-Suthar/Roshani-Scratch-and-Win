@@ -156,10 +156,34 @@ function renderHome(catId) {
     <section class="leadership-sec" aria-label="Our Leadership">
       <div class="leadership-head">
         <span class="eyebrow">Our Leadership</span>
-        <h2>Organizational Hierarchy</h2>
+        <h2>Meet Our Team</h2>
       </div>
-      <div class="leadership-frame">
-        <img src="/roshani_hierarchy_chart.png" alt="Roshani Technologies Pvt. Ltd. Organizational Hierarchy" loading="lazy">
+      <div class="team-grid">
+        <article class="team-card">
+          <div class="team-photo"><img src="/team/dipak-shah.jpg" alt="Dipak O. Shah" loading="lazy"></div>
+          <h3>Dipak O. Shah</h3>
+          <span>Director</span>
+        </article>
+        <article class="team-card">
+          <div class="team-photo"><img src="/team/jagruti-mam.jpg" alt="Jagruti Mam" loading="lazy"></div>
+          <h3>Jagruti Mam</h3>
+          <span>Director</span>
+        </article>
+        <article class="team-card">
+          <div class="team-photo"><img src="/team/roshani-mam.jpg" alt="Roshani Mam" loading="lazy"></div>
+          <h3>Roshani Mam</h3>
+          <span>Leadership</span>
+        </article>
+        <article class="team-card">
+          <div class="team-photo"><img src="/team/ujala-shah.jpg" alt="Ujala D. Shah" loading="lazy"></div>
+          <h3>Ujala D. Shah</h3>
+          <span>Technical Director</span>
+        </article>
+        <article class="team-card">
+          <div class="team-photo"><img src="/team/nachiket-shah.jpg" alt="Nachiket D. Shah" loading="lazy"></div>
+          <h3>Nachiket D. Shah</h3>
+          <span>CEO</span>
+        </article>
       </div>
     </section>
   </div>`;
