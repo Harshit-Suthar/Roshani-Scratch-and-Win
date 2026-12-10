@@ -497,24 +497,8 @@ def mark_pending():
 
 
 # --------------------------------------------------------------------------- luck + codes
-_PRIZE_DECK = []
-_LAST_PRIZE_LABEL = None
-
-
-def _build_shuffled_deck(eligible):
-    """Build a weighted deck of eligible prizes and shuffle it."""
-    shuffled = list(eligible)
-    RNG.shuffle(shuffled)
-    deck = []
-    for p in shuffled:
-        copies = max(1, int(round(p.get("weight", 1))))
-        deck.extend([p["label"]] * copies)
-    RNG.shuffle(deck)
-    return deck
-
-
 def draw_prize(counts):
-    global _PRIZE_DECK, _LAST_PRIZE_LABEL
+    """Draw a prize independently using weighted random selection."""
     eligible = [
         p for p in PRIZES
         if p.get("limit") is None or counts.get(p["label"], 0) < p["limit"]
@@ -522,30 +506,8 @@ def draw_prize(counts):
     if not eligible:
         eligible = [p for p in PRIZES if not p["win"]] or PRIZES[-1:]
 
-    by_label = {p["label"]: p for p in eligible}
-    # Keep only labels that are still eligible
-    _PRIZE_DECK = [lbl for lbl in _PRIZE_DECK if lbl in by_label]
-    if not _PRIZE_DECK:
-        _PRIZE_DECK = _build_shuffled_deck(eligible)
-    else:
-        # Reshuffle the remaining deck on every draw
-        RNG.shuffle(_PRIZE_DECK)
-
-    # Prefer a different prize than the immediately preceding one when possible
-    chosen_idx = None
-    if len(by_label) > 1 and _LAST_PRIZE_LABEL is not None:
-        candidates = [i for i, lbl in enumerate(_PRIZE_DECK) if lbl != _LAST_PRIZE_LABEL]
-        if candidates:
-            chosen_idx = RNG.choice(candidates)
-
-    if chosen_idx is None:
-        chosen_idx = RNG.randrange(len(_PRIZE_DECK))
-
-    chosen_label = _PRIZE_DECK.pop(chosen_idx)
-    if _PRIZE_DECK:
-        RNG.shuffle(_PRIZE_DECK)
-    _LAST_PRIZE_LABEL = chosen_label
-    return by_label[chosen_label]
+    weights = [max(1, int(round(p.get("weight", 1)))) for p in eligible]
+    return RNG.choices(eligible, weights=weights, k=1)[0]
 
 
 def new_code(existing):
@@ -653,18 +615,18 @@ def register():
         phone_dup = STATE["by_phone"].get(phone)
         if email_dup and phone_dup:
             return error(
-                "This email ID and mobile number have already been used to claim a coupon (%s). "
-                "Please use a unique email ID and mobile number." % mask(email_dup),
+                "This email ID and mobile number have already been used to claim a coupon. "
+                "Please use a unique email ID and mobile number.",
                 409, field="email", fields=["email", "phone"])
         if email_dup:
             return error(
-                "This email ID has already been used to claim a coupon (%s). "
-                "Please use a unique email ID." % mask(email_dup),
+                "This email ID has already been used to claim a coupon. "
+                "Please use a unique email ID.",
                 409, field="email", fields=["email"])
         if phone_dup:
             return error(
-                "This mobile number has already been used to claim a coupon (%s). "
-                "Please use a unique mobile number." % mask(phone_dup),
+                "This mobile number has already been used to claim a coupon. "
+                "Please use a unique mobile number.",
                 409, field="phone", fields=["phone"])
 
         token = None
