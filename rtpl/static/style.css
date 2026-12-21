@@ -900,12 +900,99 @@ main{flex:1}
 
 /* ---------- footer & misc ---------- */
 .foot{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
   text-align:center;
   color:var(--subtle);
   font-size:12.5px;
   padding:20px;
   border-top:1px solid var(--line);
   background:rgba(19,22,27,.8);
+}
+.foot-sep{opacity:.55}
+.foot-link{
+  color:var(--amber);
+  text-decoration:none;
+  font-weight:600;
+  transition:opacity .15s;
+}
+.foot-link:hover{text-decoration:underline;opacity:.9}
+
+/* ---------- terms & conditions page ---------- */
+.terms-wrap{max-width:780px}
+.terms-card{padding:clamp(22px,4vw,38px)}
+.terms-title{
+  margin:8px 0 10px;
+  font-family:var(--display);
+  font-size:clamp(26px,4vw,36px);
+  line-height:1.15;
+  letter-spacing:-.02em;
+}
+.terms-intro{
+  margin:0 0 24px;
+  color:var(--muted);
+  font-size:15px;
+  max-width:640px;
+}
+.terms-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:14px;
+}
+.terms-item{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+  padding:16px 18px;
+  border-radius:12px;
+  background:var(--input-bg);
+  border:1px solid var(--line);
+}
+.terms-item.is-highlight{
+  border-color:rgba(242,169,59,.55);
+  background:var(--amber-soft);
+}
+.terms-num{
+  flex:0 0 30px;
+  height:30px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:700;
+  background:var(--surface-2);
+  color:var(--amber);
+  border:1px solid var(--line-strong);
+}
+.terms-item.is-highlight .terms-num{
+  background:var(--amber);
+  color:#13161b;
+  border-color:transparent;
+}
+.terms-copy h2{
+  margin:0 0 4px;
+  font-size:15.5px;
+  font-weight:700;
+  color:var(--ink);
+}
+.terms-copy p{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.6;
+}
+.terms-foot{
+  margin-top:26px;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:flex-start;
 }
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
 #toast{
