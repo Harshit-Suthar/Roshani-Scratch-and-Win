@@ -669,18 +669,18 @@ def register():
         phone_dup = STATE["by_phone"].get(phone)
         if email_dup and phone_dup:
             return error(
-                "This email ID and mobile number have already been used to claim a coupon (%s). "
-                "Please use a unique email ID and mobile number." % mask(email_dup),
+                "This email ID and mobile number have already been used to claim a coupon. "
+                "Please use a unique email ID and mobile number.",
                 409, field="email", fields=["email", "phone"])
         if email_dup:
             return error(
-                "This email ID has already been used to claim a coupon (%s). "
-                "Please use a unique email ID." % mask(email_dup),
+                "This email ID has already been used to claim a coupon. "
+                "Please use a unique email ID.",
                 409, field="email", fields=["email"])
         if phone_dup:
             return error(
-                "This mobile number has already been used to claim a coupon (%s). "
-                "Please use a unique mobile number." % mask(phone_dup),
+                "This mobile number has already been used to claim a coupon. "
+                "Please use a unique mobile number.",
                 409, field="phone", fields=["phone"])
 
         token = None

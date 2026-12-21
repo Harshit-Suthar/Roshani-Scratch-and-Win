@@ -89,6 +89,30 @@ main{flex:1}
 :root[data-theme="light"] .team-photo{
   background:#eef2f6;
 }
+:root[data-theme="light"] .field label{
+  color:var(--ink);
+}
+:root[data-theme="light"] .foot{
+  background:var(--surface);
+}
+:root[data-theme="light"] .ticket-wrap{
+  filter:drop-shadow(0 18px 30px rgba(15,23,42,.14));
+}
+:root[data-theme="light"] .scratch{
+  background:#ffffff;
+}
+:root[data-theme="light"] .reveal{
+  background:radial-gradient(circle at 50% 35%, #ffffff, #f4f6fb 85%);
+}
+:root[data-theme="light"] .reveal::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='310' height='76'%3E%3Ctext x='155' y='44' text-anchor='middle' font-family='Plus Jakarta Sans,Inter,system-ui,sans-serif' font-size='11' font-weight='800' letter-spacing='1.1' fill='%23131824' fill-opacity='0.055'%3EROSHANI TECHNOLOGY PVT LTD%3C/text%3E%3C/svg%3E");
+}
+:root[data-theme="light"] .code{
+  background:var(--surface-2);
+}
+:root[data-theme="light"] .lock{
+  background:rgba(255,255,255,.94);
+}
 .topbar-actions{
   display:flex;
   align-items:center;
@@ -374,9 +398,11 @@ main{flex:1}
 .icon img{
   display:block;
   height:100%;
+  max-height:100%;
   width:auto;
   max-width:154px;
   object-fit:contain;
+  object-position:center;
 }
 .ctag{
   font-size:11px;
@@ -399,6 +425,7 @@ main{flex:1}
   margin:0;
   color:var(--muted);
   font-size:13.5px;
+  text-align:justify;
   flex:1;
 }
 .cta{
@@ -483,9 +510,11 @@ main{flex:1}
 .icon-lg img{
   display:block;
   height:100%;
+  max-height:100%;
   width:auto;
   max-width:190px;
   object-fit:contain;
+  object-position:center;
 }
 .kicker{
   margin:0;
@@ -508,7 +537,7 @@ main{flex:1}
   border-radius:var(--radius);
   padding:clamp(18px,3.5vw,26px);
 }
-.lead{margin:0;font-size:15.5px;line-height:1.65;color:var(--muted)}
+.lead{margin:0;font-size:15.5px;line-height:1.65;color:var(--muted);text-align:justify}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:13px}
 .chips span{
   border:1px solid var(--line);
