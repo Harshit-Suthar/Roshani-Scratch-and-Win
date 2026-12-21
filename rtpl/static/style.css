@@ -953,10 +953,6 @@ main{flex:1}
   background:var(--input-bg);
   border:1px solid var(--line);
 }
-.terms-item.is-highlight{
-  border-color:rgba(242,169,59,.55);
-  background:var(--amber-soft);
-}
 .terms-num{
   flex:0 0 30px;
   height:30px;
@@ -969,11 +965,6 @@ main{flex:1}
   background:var(--surface-2);
   color:var(--amber);
   border:1px solid var(--line-strong);
-}
-.terms-item.is-highlight .terms-num{
-  background:var(--amber);
-  color:#13161b;
-  border-color:transparent;
 }
 .terms-copy h2{
   margin:0 0 4px;

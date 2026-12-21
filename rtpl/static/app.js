@@ -866,8 +866,7 @@
     const terms = [
       {
         title: 'Software Arrangement for Marked Courses (*)',
-        highlight: true,
-        body: 'In the courses marked with the <strong>*</strong> sign, the required software will be arranged by the student and not by the company.',
+        body: 'For courses marked with an asterisk (*), students are responsible for arranging the required software on their own. The software will not be provided by Roshani Technologies Pvt. Ltd.',
       },
       {
         title: 'One Coupon Per Person',
