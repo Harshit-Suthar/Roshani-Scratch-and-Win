@@ -47,8 +47,8 @@ Edit `courses.json` (no code changes needed), then restart:
   `highlights` (a list), `short` (one line on the card), `icon`. Anything left out is simply not shown.
 * `prizes` - `weight` is the relative chance, `win` true/false, `discount` (stored in Excel), and optional
   `limit` (e.g. `"limit": 5` stops giving that prize after 5 have been won).
-  Current setup (weights add up to 100, so weight = % chance):
-  5% OFF 36, 6% OFF 27, 7% OFF 19, 8% OFF 13, 9% OFF 3, 10% OFF 2.
+  Current setup (weights add up to 106):
+  5% OFF 29 (~27.36%), 6% OFF 26 (~24.53%), 7% OFF 24 (~22.64%), 8% OFF 15 (~14.15%), 9% OFF 9 (~8.49%), 10% OFF 3 (~2.83%).
   Change the weights to change the odds.
 
 ## Rules enforced on the server
