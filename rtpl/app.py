@@ -238,9 +238,9 @@ def _mtime():
 def rebuild_index():
     """Rebuild the uniqueness index from the Excel file plus rows still waiting to be written.
     Caller must hold EXCEL_IO_LOCK."""
-    global _xlsx_seen
+    global _xlsx_seen, _LAST_PRIZE_LABEL
     seen = _mtime()
-    idx = {"codes": set(), "by_email": {}, "by_phone": {}, "prizes": {}}
+    idx = {"codes": set(), "by_email": {}, "by_phone": {}, "prizes": {}, "last_prize": None}
 
     def add(row):
         row = tuple(row) + (None,) * len(HEADERS)
@@ -257,6 +257,7 @@ def rebuild_index():
         prize = row[COL["Prize"]]
         if prize:
             idx["prizes"][prize] = idx["prizes"].get(prize, 0) + 1
+            idx["last_prize"] = prize
 
     wb = open_wb(read_only=True)
     try:
@@ -270,6 +271,8 @@ def rebuild_index():
             add(row)
     with LOCK:
         STATE.update(idx)
+        if idx.get("last_prize") and _LAST_PRIZE_LABEL is None:
+            _LAST_PRIZE_LABEL = idx["last_prize"]
     _xlsx_seen = seen
 
 
@@ -497,24 +500,20 @@ def mark_pending():
 
 
 # --------------------------------------------------------------------------- luck + codes
-_PRIZE_DECK = []
 _LAST_PRIZE_LABEL = None
 
 
-def _build_shuffled_deck(eligible):
-    """Build a weighted deck of eligible prizes and shuffle it."""
-    shuffled = list(eligible)
-    RNG.shuffle(shuffled)
-    deck = []
-    for p in shuffled:
-        copies = max(1, int(round(p.get("weight", 1))))
-        deck.extend([p["label"]] * copies)
-    RNG.shuffle(deck)
-    return deck
-
-
 def draw_prize(counts):
-    global _PRIZE_DECK, _LAST_PRIZE_LABEL
+    """Fair weighted draw using deficit balancing with no back-to-back repeats.
+
+    Tracks each eligible prize's actual count against its expected share
+    (N + 1) * (weight / total_weight). Only prizes currently behind their fair
+    share (deficit > 0) are eligible to be drawn, weighted by their deficit,
+    and the immediately preceding prize is excluded when alternatives exist.
+    This keeps the order unpredictable while ensuring smooth, fair distribution
+    even in small batches (e.g. 10 draws) and exact proportions over time.
+    """
+    global _LAST_PRIZE_LABEL
     eligible = [
         p for p in PRIZES
         if p.get("limit") is None or counts.get(p["label"], 0) < p["limit"]
@@ -522,30 +521,47 @@ def draw_prize(counts):
     if not eligible:
         eligible = [p for p in PRIZES if not p["win"]] or PRIZES[-1:]
 
-    by_label = {p["label"]: p for p in eligible}
-    # Keep only labels that are still eligible
-    _PRIZE_DECK = [lbl for lbl in _PRIZE_DECK if lbl in by_label]
-    if not _PRIZE_DECK:
-        _PRIZE_DECK = _build_shuffled_deck(eligible)
-    else:
-        # Reshuffle the remaining deck on every draw
-        RNG.shuffle(_PRIZE_DECK)
+    if len(eligible) == 1:
+        _LAST_PRIZE_LABEL = eligible[0]["label"]
+        return eligible[0]
 
-    # Prefer a different prize than the immediately preceding one when possible
-    chosen_idx = None
-    if len(by_label) > 1 and _LAST_PRIZE_LABEL is not None:
-        candidates = [i for i, lbl in enumerate(_PRIZE_DECK) if lbl != _LAST_PRIZE_LABEL]
-        if candidates:
-            chosen_idx = RNG.choice(candidates)
+    weights = [max(0.0, float(p.get("weight", 1))) for p in eligible]
+    total_weight = sum(weights)
+    if total_weight <= 0:
+        weights = [1.0] * len(eligible)
+        total_weight = float(len(eligible))
 
-    if chosen_idx is None:
-        chosen_idx = RNG.randrange(len(_PRIZE_DECK))
+    total_drawn = sum(counts.get(p["label"], 0) for p in eligible)
+    target_total = total_drawn + 1
 
-    chosen_label = _PRIZE_DECK.pop(chosen_idx)
-    if _PRIZE_DECK:
-        RNG.shuffle(_PRIZE_DECK)
-    _LAST_PRIZE_LABEL = chosen_label
-    return by_label[chosen_label]
+    # Compute how far behind each prize is from its fair share
+    deficits = [
+        (p, (target_total * w / total_weight) - counts.get(p["label"], 0))
+        for p, w in zip(eligible, weights)
+    ]
+
+    # Prefer prizes that are currently under-represented (deficit > 0)
+    behind = [(p, d) for p, d in deficits if d > 0]
+    pool = behind if behind else [(p, max(d, 0.001)) for p, d in deficits]
+
+    # Avoid giving the exact same prize twice in a row whenever possible
+    non_repeat = [(p, d) for p, d in pool if p["label"] != _LAST_PRIZE_LABEL]
+    if non_repeat:
+        pool = non_repeat
+
+    # Weighted random pick among the under-represented candidates
+    total_d = sum(d for _, d in pool)
+    r = RNG.random() * total_d
+    acc = 0.0
+    chosen = pool[-1][0]
+    for p, d in pool:
+        acc += d
+        if r <= acc:
+            chosen = p
+            break
+
+    _LAST_PRIZE_LABEL = chosen["label"]
+    return chosen
 
 
 def new_code(existing):
