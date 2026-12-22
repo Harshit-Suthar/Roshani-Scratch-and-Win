@@ -592,29 +592,76 @@
     }
 
     function buildCouponCanvas(res) {
+      const light = document.documentElement.getAttribute('data-theme') === 'light';
+      const theme = light ? {
+        bg: '#f6f7fb',
+        grid: 'rgba(15,23,42,0.045)',
+        ticket: '#ffffff',
+        ticketBorder: 'rgba(217,119,6,0.4)',
+        panelStart: '#ffffff',
+        panelEnd: '#f4f6fb',
+        panelBorder: '#cbd5e1',
+        watermark: 'rgba(19,24,36,0.12)',
+        tag: '#0d9488',
+        prizeWin: '#d97706',
+        prizeLose: '#131824',
+        detail: '#4b5565',
+        codeBg: '#eef1f7',
+        codeBorder: 'rgba(217,119,6,0.6)',
+        codeText: '#131824',
+        stripBg: '#f8fafc',
+        stripBorder: 'rgba(217,119,6,0.4)',
+        stripLabel: '#d97706',
+        stripValue: '#131824',
+        footer: '#64748b',
+        shadow: 'rgba(15,23,42,0.16)',
+      } : {
+        bg: '#13161b',
+        grid: 'rgba(255,255,255,0.03)',
+        ticket: '#1b2028',
+        ticketBorder: 'rgba(242,169,59,0.45)',
+        panelStart: '#222934',
+        panelEnd: '#111419',
+        panelBorder: '#384150',
+        watermark: 'rgba(244,241,234,0.065)',
+        tag: '#2fb89a',
+        prizeWin: '#f2a93b',
+        prizeLose: '#f4f1ea',
+        detail: '#a1a8b5',
+        codeBg: 'rgba(255,255,255,0.05)',
+        codeBorder: 'rgba(242,169,59,0.6)',
+        codeText: '#f4f1ea',
+        stripBg: '#12161c',
+        stripBorder: 'rgba(242,169,59,0.4)',
+        stripLabel: '#f2a93b',
+        stripValue: '#f4f1ea',
+        footer: '#7c8494',
+        shadow: 'rgba(0,0,0,0.5)',
+      };
+
       const W = 920, H = 640, scale = 2;
       const cv = document.createElement('canvas');
       cv.width = W * scale; cv.height = H * scale;
       const ctx = cv.getContext('2d');
       ctx.scale(scale, scale);
 
-      // matte graphite backdrop with subtle architectural grid
-      ctx.fillStyle = '#13161b';
+      // backdrop with subtle architectural grid
+      ctx.fillStyle = theme.bg;
       ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+      ctx.strokeStyle = theme.grid;
       ctx.lineWidth = 1;
       for (let x = 0; x <= W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
       for (let y = 0; y <= H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-      // draw notched graphite & brass pass on offscreen canvas
+      // draw notched ticket pass on offscreen canvas
       const tx = 44, ty = 36, tw = W - 88, th = H - 72, notchY = 114, notchR = 18;
       const tk = document.createElement('canvas');
       tk.width = tw * scale; tk.height = th * scale;
       const tc = tk.getContext('2d');
       tc.scale(scale, scale);
 
-      // slate ticket body
-      tc.fillStyle = '#1b2028';
+      // ticket body
+      tc.fillStyle = theme.ticket;
       roundPath(tc, 0, 0, tw, th, 22);
       tc.fill();
 
@@ -630,7 +677,7 @@
       tc.restore();
 
       // outer voucher border
-      tc.strokeStyle = 'rgba(242,169,59,0.45)';
+      tc.strokeStyle = theme.ticketBorder;
       tc.lineWidth = 2;
       roundPath(tc, 1, 1, tw - 2, th - 2, 22);
       tc.stroke();
@@ -665,14 +712,14 @@
       tc.beginPath(); tc.moveTo(22, notchY); tc.lineTo(tw - 22, notchY); tc.stroke();
       tc.restore();
 
-      // inner charcoal prize panel
+      // inner prize panel
       const px = 28, py = notchY + 22, pw = tw - 56, ph = 308;
       tc.save();
       roundPath(tc, px, py, pw, ph, 16);
       tc.clip();
       const pg = tc.createRadialGradient(pw / 2 + px, py + ph * 0.35, 10, pw / 2 + px, py + ph * 0.5, pw * 0.65);
-      pg.addColorStop(0, '#222934');
-      pg.addColorStop(1, '#111419');
+      pg.addColorStop(0, theme.panelStart);
+      pg.addColorStop(1, theme.panelEnd);
       tc.fillStyle = pg;
       tc.fillRect(px, py, pw, ph);
 
@@ -681,7 +728,7 @@
       tc.translate(px + pw / 2, py + ph / 2);
       tc.rotate(-0.38);
       tc.font = `800 13px ${BODY_FONT}`;
-      tc.fillStyle = 'rgba(244,241,234,0.065)';
+      tc.fillStyle = theme.watermark;
       tc.textAlign = 'left';
       tc.textBaseline = 'middle';
       const wmText = 'ROSHANI TECHNOLOGY PVT LTD   ✦   ';
@@ -694,7 +741,7 @@
       tc.restore();
       tc.restore();
 
-      tc.strokeStyle = '#384150';
+      tc.strokeStyle = theme.panelBorder;
       tc.lineWidth = 2;
       roundPath(tc, px, py, pw, ph, 16);
       tc.stroke();
@@ -706,60 +753,60 @@
 
       const tagText = `${res.prize.win ? 'Congratulations, ' : 'Thank you, '}${fullName}${res.prize.win ? '!' : '.'}`;
       fitText(tc, tagText, s => `700 ${s}px ${BODY_FONT}`, 17, 12, pw - 48);
-      tc.fillStyle = '#2fb89a';
+      tc.fillStyle = theme.tag;
       tc.fillText(tagText, cx, py + 52);
 
       const prizeLabel = String(res.prize.label || '') + (res.prize.win ? '*' : '');
       const pSize = fitText(tc, prizeLabel, s => `700 ${s}px ${DISPLAY_FONT}`, res.prize.win ? 70 : 40, 24, pw - 56);
-      tc.fillStyle = res.prize.win ? '#f2a93b' : '#f4f1ea';
+      tc.fillStyle = res.prize.win ? theme.prizeWin : theme.prizeLose;
       tc.font = `700 ${pSize}px ${DISPLAY_FONT}`;
       tc.fillText(prizeLabel, cx, py + 126);
 
       const detail = String(res.prize.detail || '');
       fitText(tc, detail, s => `500 ${s}px ${BODY_FONT}`, 17, 12, pw - 64);
-      tc.fillStyle = '#a1a8b5';
+      tc.fillStyle = theme.detail;
       tc.fillText(detail, cx, py + 186);
 
       // coupon code box
       const codeText = String(res.code || '');
       const cw = 320, ch = 52, boxX = cx - cw / 2, boxY = py + 222;
-      tc.fillStyle = 'rgba(255,255,255,0.05)';
+      tc.fillStyle = theme.codeBg;
       roundPath(tc, boxX, boxY, cw, ch, 12);
       tc.fill();
       tc.save();
-      tc.strokeStyle = 'rgba(242,169,59,0.6)';
+      tc.strokeStyle = theme.codeBorder;
       tc.lineWidth = 1.5;
       tc.setLineDash([5, 5]);
       roundPath(tc, boxX, boxY, cw, ch, 12);
       tc.stroke();
       tc.restore();
-      tc.fillStyle = '#f4f1ea';
+      tc.fillStyle = theme.codeText;
       tc.font = `700 22px ${MONO_FONT}`;
       tc.fillText(codeText, cx, boxY + ch / 2 + 1);
 
       // holder strip
       const stripY = py + ph + 16;
-      tc.fillStyle = '#12161c';
+      tc.fillStyle = theme.stripBg;
       roundPath(tc, 28, stripY, tw - 56, 48, 10);
       tc.fill();
-      tc.strokeStyle = 'rgba(242,169,59,0.4)';
+      tc.strokeStyle = theme.stripBorder;
       tc.lineWidth = 1.5;
       roundPath(tc, 28, stripY, tw - 56, 48, 10);
       tc.stroke();
 
       tc.textAlign = 'left';
-      tc.fillStyle = '#f2a93b';
+      tc.fillStyle = theme.stripLabel;
       tc.font = `700 12px ${BODY_FONT}`;
       tc.fillText('ISSUED TO', 46, stripY + 24);
 
       tc.textAlign = 'right';
-      tc.fillStyle = '#f4f1ea';
+      tc.fillStyle = theme.stripValue;
       fitText(tc, fullName || 'Participant', s => `700 ${s}px ${BODY_FONT}`, 17, 13, tw - 190);
       tc.fillText(fullName || 'Participant', tw - 46, stripY + 24);
 
       // footer line
       tc.textAlign = 'center';
-      tc.fillStyle = '#7c8494';
+      tc.fillStyle = theme.footer;
       const footText = `ONE COUPON PER PERSON · ${String(res.course || course.title).toUpperCase()} · ${res.scratchedAt || ''} IST`;
       fitText(tc, footText, s => `700 ${s}px ${BODY_FONT}`, 12, 9.5, tw - 64);
       tc.fillText(footText, tw / 2, th - 33);
@@ -773,7 +820,7 @@
 
       // composite ticket onto main canvas with soft shadow
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.5)';
+      ctx.shadowColor = theme.shadow;
       ctx.shadowBlur = 30;
       ctx.shadowOffsetY = 14;
       ctx.drawImage(tk, tx, ty, tw, th);
