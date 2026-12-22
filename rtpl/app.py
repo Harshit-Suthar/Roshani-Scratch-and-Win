@@ -55,6 +55,23 @@ COURSES = {c["id"]: c for c in CONFIG["courses"]}
 CATEGORIES = {c["id"]: c for c in CONFIG.get("categories", [])}
 PRIZES = CONFIG["prizes"]
 
+
+def validate_prizes(prizes):
+    """Ensure prize probability weights are valid and sum to exactly 100."""
+    if not prizes:
+        raise ValueError("Prize configuration cannot be empty.")
+    total = 0.0
+    for p in prizes:
+        w = p.get("weight")
+        if not isinstance(w, (int, float)) or isinstance(w, bool) or w < 0:
+            raise ValueError(f"Invalid weight for prize {p.get('label')!r}: {w!r}")
+        total += float(w)
+    if abs(total - 100.0) > 1e-6:
+        raise ValueError(f"Prize weights must sum to 100, got {total}.")
+
+
+validate_prizes(PRIZES)
+
 SHEET = "Coupons"
 HEADERS = [
     "Coupon Code", "Registered At (IST)", "Scratched At (IST)", "Full Name", "Email",

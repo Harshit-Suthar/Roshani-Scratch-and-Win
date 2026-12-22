@@ -485,7 +485,7 @@
   {
    "label": "5% OFF",
    "detail": "5% discount on your course fee",
-   "weight": 29,
+   "weight": 28,
    "win": true,
    "discount": 5,
    "limit": null
@@ -493,7 +493,7 @@
   {
    "label": "6% OFF",
    "detail": "6% discount on your course fee",
-   "weight": 26,
+   "weight": 21,
    "win": true,
    "discount": 6,
    "limit": null
@@ -501,7 +501,7 @@
   {
    "label": "7% OFF",
    "detail": "7% discount on your course fee",
-   "weight": 24,
+   "weight": 23,
    "win": true,
    "discount": 7,
    "limit": null
@@ -517,7 +517,7 @@
   {
    "label": "9% OFF",
    "detail": "9% discount on your course fee",
-   "weight": 9,
+   "weight": 10,
    "win": true,
    "discount": 9,
    "limit": null
