@@ -521,14 +521,14 @@ _LAST_PRIZE_LABEL = None
 
 
 def draw_prize(counts):
-    """Fair weighted draw using deficit balancing with no back-to-back repeats.
+    """Dynamic weighted draw with consecutive & adjacent discount restriction.
 
-    Tracks each eligible prize's actual count against its expected share
-    (N + 1) * (weight / total_weight). Only prizes currently behind their fair
-    share (deficit > 0) are eligible to be drawn, weighted by their deficit,
-    and the immediately preceding prize is excluded when alternatives exist.
-    This keeps the order unpredictable while ensuring smooth, fair distribution
-    even in small batches (e.g. 10 draws) and exact proportions over time.
+    Rules:
+    - Excludes the previous participant's discount and its immediately adjacent
+      discount categories (|discount - last_discount| <= 1).
+    - Dynamically normalizes the remaining eligible prizes' configured weights
+      to sum to 100.0, preserving their relative proportions.
+    - Uses cryptographically secure RNG (secrets.SystemRandom) for selection.
     """
     global _LAST_PRIZE_LABEL
     eligible = [
@@ -538,41 +538,34 @@ def draw_prize(counts):
     if not eligible:
         eligible = [p for p in PRIZES if not p["win"]] or PRIZES[-1:]
 
+    last_discount = next(
+        (p.get("discount") for p in PRIZES if p["label"] == _LAST_PRIZE_LABEL),
+        None,
+    )
+    if last_discount is not None:
+        filtered = [
+            p for p in eligible
+            if p.get("discount") is None or abs(p["discount"] - last_discount) > 1
+        ]
+        if filtered:
+            eligible = filtered
+
     if len(eligible) == 1:
         _LAST_PRIZE_LABEL = eligible[0]["label"]
         return eligible[0]
 
-    weights = [max(0.0, float(p.get("weight", 1))) for p in eligible]
-    total_weight = sum(weights)
+    raw_weights = [max(0.0, float(p.get("weight", 1))) for p in eligible]
+    total_weight = sum(raw_weights)
     if total_weight <= 0:
-        weights = [1.0] * len(eligible)
-        total_weight = float(len(eligible))
+        norm_weights = [100.0 / len(eligible)] * len(eligible)
+    else:
+        norm_weights = [(w / total_weight) * 100.0 for w in raw_weights]
 
-    total_drawn = sum(counts.get(p["label"], 0) for p in eligible)
-    target_total = total_drawn + 1
-
-    # Compute how far behind each prize is from its fair share
-    deficits = [
-        (p, (target_total * w / total_weight) - counts.get(p["label"], 0))
-        for p, w in zip(eligible, weights)
-    ]
-
-    # Prefer prizes that are currently under-represented (deficit > 0)
-    behind = [(p, d) for p, d in deficits if d > 0]
-    pool = behind if behind else [(p, max(d, 0.001)) for p, d in deficits]
-
-    # Avoid giving the exact same prize twice in a row whenever possible
-    non_repeat = [(p, d) for p, d in pool if p["label"] != _LAST_PRIZE_LABEL]
-    if non_repeat:
-        pool = non_repeat
-
-    # Weighted random pick among the under-represented candidates
-    total_d = sum(d for _, d in pool)
-    r = RNG.random() * total_d
+    r = RNG.random() * 100.0
     acc = 0.0
-    chosen = pool[-1][0]
-    for p, d in pool:
-        acc += d
+    chosen = eligible[-1]
+    for p, w in zip(eligible, norm_weights):
+        acc += w
         if r <= acc:
             chosen = p
             break
