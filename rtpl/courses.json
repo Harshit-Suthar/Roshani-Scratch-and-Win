@@ -28,9 +28,9 @@
   {
    "id": "pdm-autocad-mechanical",
    "category": "pdm",
-   "title": "AutoCAD Mechanical",
-   "description": "AutoCAD Mechanical extends standard AutoCAD with tools built for machine design and manufacturing drawings. You learn to create accurate 2D part and assembly drawings, use the standard parts and fasteners library, and add dimensions, tolerances, surface finish and weld symbols the way shop floors expect. The course also covers bills of materials, balloons, layer management and drawing templates, so your drawings are consistent, easy to edit and ready for production. It suits mechanical students, draftsmen and design engineers.",
-   "logo": "/logos/autocad-mechanical.png?v=3"
+   "title": "AutoCAD",
+   "description": "AutoCAD is the industry-standard 2D and 3D CAD drafting tool used across mechanical, electrical and product design. You learn drawing and editing commands, layers, blocks, dimensioning, tolerances, hatching, layouts and plotting drawings to scale so your technical drawings are consistent, accurate and ready for production. It suits engineering students, draftsmen and design professionals.",
+   "logo": "/logos/autocad.png"
   },
   {
    "id": "pdm-catia",
@@ -94,13 +94,6 @@
    "title": "Eplan Electrical p8*",
    "description": "Eplan Electrical P8 is a professional tool for designing electrical control systems and panel documentation. You learn to create projects, draw circuit diagrams with standard symbols, use macros and a device database, and generate cross-references, terminal plans and parts lists automatically. The course shows how a single, well-structured project reduces errors and saves time compared with manual drawing. It suits electrical engineers, panel designers and automation professionals who want modern, standards-based documentation skills.",
    "logo": "/logos/eplan.png?v=3"
-  },
-  {
-   "id": "pdm-autocad-electrical",
-   "category": "pdm",
-   "title": "AutoCAD Electrical",
-   "description": "AutoCAD Electrical adds specialized tools to AutoCAD for designing electrical control systems quickly and accurately. You learn to draw schematics with ready-made symbols, number wires automatically, manage components and generate reports such as bills of materials and wire lists. The course also covers panel layouts and project-wide updates, so a change in one place flows everywhere. It is a practical skill for electrical students, technicians and designers working on control panels and machinery.",
-   "logo": "/logos/autocad-electrical.png"
   },
   {
    "id": "pdm-autodesk-nastran",
